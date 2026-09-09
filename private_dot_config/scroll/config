@@ -23,6 +23,10 @@ set $browser zen-browser
 # Your preferred application launcher
 set $menu "rofi -modi drun,run -show drun"
 
+
+set $display_main 'Razer Taiwan Co. Ltd. RZ39-0276 2034V03502864'
+set $display_side 'ASUSTek COMPUTER INC ASUS VG249 0x00016804'
+
 font pango:JetBrainsMono 16
 
 ### Output configuration
@@ -35,10 +39,11 @@ font pango:JetBrainsMono 16
 #   output HDMI-A-1 resolution 1920x1080 position 1920,0
 #
 # You can get the names of your outputs by running: scrollmsg -t get_outputs
+output $display_main mode 2560x1440@144Hz pos 0 0 adaptive_sync off
+output $display_side mode 1920x1080@120Hz pos 2560 180 adaptive_sync off
+
 #output DP-1 mode 2560x1440@144Hz pos 0 0 adaptive_sync off
-output 'Razer Taiwan Co. Ltd. RZ39-0276 2034V03502864' mode 2560x1440@144Hz pos 0 0 adaptive_sync off
 #output DP-2 mode 1920x1080@120Hz pos 2560 180 adaptive_sync off
-output 'ASUSTek COMPUTER INC ASUS VG249 0x00016804' mode 1920x1080@120Hz pos 2560 180 adaptive_sync off
 #output DP-2 mode 1920x1080@144Hz pos 2560 0 adaptive_sync off transform 270
 #output DP-5 mode 1920x1080@144Hz pos 2560 180 adaptive_sync off
 
@@ -96,7 +101,7 @@ exec_always ~/.local/bin/laptop_toggle.sh
 
 exec systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK I3SOCK XCURSOR_SIZE XCURSOR_THEME
 
-seat seat0 xcursor_theme Bibata-Modern-Classic 28
+seat * xcursor_theme Bibata-Modern-Classic 28
 
 ### Windows defaults
 default_decoration border_radius 6 shadow true shadow_dynamic false shadow_size 1 shadow_blur 4 shadow_offset 8 8
@@ -291,8 +296,8 @@ bindsym $mod+slash exec rofi -modi window -show window -location 6 -theme-str "w
 	set $ws9 "9::󱌧"
 	set $ws10 "10::󰇥"
 
-	workspace $ws1 output DP-1
-	workspace $ws3 output DP-2
+	workspace $ws1 output $display_main 
+	workspace $ws6 output $display_side
 
     # Switch to workspace
     bindsym $mod+1 workspace number $ws1
