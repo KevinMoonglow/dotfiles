@@ -1,5 +1,10 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "general": {
+	  "preload": {
+		  "lua": "dofile('/home/kevin/.config/fastfetch/stuff.lua')"
+	  }
+  },
   "modules": [
   {
 	  "type": "title",
@@ -9,24 +14,26 @@
 	  "type": "custom",
 	  "format": "━━━━━━━━━━━━"
   },
-  {{ if eq .chezmoi.osRelease.id "nixos" }}
-  { "type": "os", "key": " ", "format": "{pretty-name}" },
-  {{ else if eq .chezmoi.osRelease.id "gentoo" }}
-  { "type": "os", "key": " ", "format": "{pretty-name}" },
-  {{ else if eq .chezmoi.osRelease.id "artix" }}
-  { "type": "os", "key": " ", "format": "{pretty-name}" },
-  {{ else if eq .chezmoi.osRelease.id "cachyos" }}
-  { "type": "os", "key": " ", "format": "{pretty-name}" },
-  {{ else if eq .chezmoi.osRelease.idLike "arch" }}
-  { "type": "os", "key": " ", "format": "{pretty-name} ({id-like})" },
-  {{ else if eq .chezmoi.os "linux" }}
-  { "type": "os", "key": " ", "format": "{pretty-name} ({id-like})" },
-  {{ else }}
-  { "type": "os", "key": "󰟀 ", "format": "{pretty-name} ({id-like})" },
-  {{ end }}
+  {
+	  "type": "os",
+	  "format": "lua: local args=...; os_id=args.id; os_like=args.idLike; os_sys=args.sysname",
+	  "key": ""
+  },
+  {
+	  "type": "title",
+	  "format": "lua: local args = ...; host_name = args.hostName"
+  },
+  {
+	  "type": "os",
+	  "format": "lua: return os_name(...)",
+	  "key": "lua: return os_icon(...)"
+  },
+
+
+
     { "type": "kernel" , "key": " "},
     { "type": "uptime", "key": "󰁫 " },
-    { "type": "packages", "key": "󰏖 " },
+    { "type": "packages", "key": "󰏖 ", "format": "{all}" },
     { "type": "shell", "key": " " },
     { "type": "display", "key": "󰍹 " },
     { "type": "de" },
@@ -52,7 +59,7 @@
   "logo": {
 	  "type": "auto",
 	  {{ if eq .chezmoi.hostname "shaymin" }}
-	  "source": "/home/kevin/pixel art/skystand-export.png",
+	  "source": "/home/kevin/pixel art/skye-megamsmug-export.png",
 	  {{ else if eq .chezmoi.hostname "eevee" }}
 	  "source": "/home/kevin/pixel art/eevee-upright.png",
 	  {{ end }}

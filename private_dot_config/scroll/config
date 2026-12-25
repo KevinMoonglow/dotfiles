@@ -39,8 +39,10 @@ font pango:JetBrainsMono 16
 #   output HDMI-A-1 resolution 1920x1080 position 1920,0
 #
 # You can get the names of your outputs by running: scrollmsg -t get_outputs
-output $display_main mode 2560x1440@144Hz pos 0 0 adaptive_sync off
-output $display_side mode 1920x1080@120Hz pos 2560 180 adaptive_sync off
+output $display_main mode 2560x1440@144hz pos 0 0 adaptive_sync on allow_tearing off
+output $display_side mode 1920x1080@144Hz pos 2560 180 adaptive_sync off
+
+output 'LG Display 0x07A3 Unknown' scale 1.6
 
 #output DP-1 mode 2560x1440@144Hz pos 0 0 adaptive_sync off
 #output DP-2 mode 1920x1080@120Hz pos 2560 180 adaptive_sync off
@@ -95,7 +97,8 @@ exec --no-startup-id copyq --start-server hide
 #exec --no-startup-id xwayland-satellite :4
 exec --no-startup-id systemctl --user start plasma-polkit-agent
 exec --no-startup-id awww-daemon
-exec --no-startup-id swayidle -w
+#exec --no-startup-id swayidle -w
+exec --no-startup-id hypridle -c ~/.config/scroll/hypridle.conf
 exec --no-startup-id qs -c bar
 exec_always ~/.local/bin/laptop_toggle.sh
 
@@ -116,11 +119,13 @@ gaps outer 8px
 cycle_size_wrap false
 focus_wrapping no
 workspace_next_on_output_create_empty true
+workspace_switch_wrapping yes
 focus_follows_mouse full
 align_reset_auto false
 popup_during_fullscreen smart
 fullscreen_on_request layout
 cursor_shake_magnify false
+mouse_resize_tiling_limit false
 
 #class                  border     bg         text     indicator  child_border
 client.focused          #af00afaa  #CA7DC788  #ffffff  #ffaafc    #ffaaddcc
@@ -175,7 +180,7 @@ animations {
     floating_modifier $mod normal
 
     # Reload the configuration file
-    bindsym $mod+Ctrl+r reload
+    bindsym --locked $mod+Ctrl+r reload
 	bindsym $mod+Shift+Ctrl+r restart
 
     # Exit scroll (logs you out of your Wayland session)
@@ -749,6 +754,7 @@ for_window [instance="Godot" title="Godot"] floating enable
 for_window [title="(DEBUG)$"] floating enable
 for_window [title="^$" app_id="^$" class="^$"] floating enable, move position cursor
 for_window [app_id="^zen$"] border pixel
+for_window [app_id="^thunar$" title="^Rename "] floating enable
 
 assign [app_id="^zen$"] → workspace $ws3
 assign [class="^steam$"] → workspace $ws4

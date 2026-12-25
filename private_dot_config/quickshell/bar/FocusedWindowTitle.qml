@@ -21,5 +21,6 @@ ModuleTab {
 		wrapMode: Text.WrapAnywhere
 		maximumLineCount: 1
 		Layout.maximumWidth: root.size
+		onTextChanged: width = root.size
 	}
 }

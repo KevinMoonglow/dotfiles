@@ -124,8 +124,8 @@ require("lazy").setup({
 		{'nvim-telescope/telescope.nvim'},
 
 		-- Syntax highlighting/parsing
-		{'nvim-treesitter/nvim-treesitter', branch = "master", lazy = false, build = ':TSUpdate'},
-		{'nvim-treesitter/playground'},
+		--{'nvim-treesitter/nvim-treesitter', branch = "master", lazy = false, build = ':TSUpdate'},
+		--{'nvim-treesitter/playground'},
 
 
 		-- Navigate undo history
@@ -260,17 +260,17 @@ cmp.setup{
 
 function Luna.userColors()
 	local hi = vim.api.nvim_set_hl
-	hi(0, "StatusLine", {fg="#dd65dd", bg="white", reverse=true,
-							ctermfg=170, ctermbg="white"})
-	hi(0, "StatusLineNC", {fg="#01579b", bg="white", reverse=true,
+	hi(0, "StatusLine", {fg="white", bg="#dd65dd", reverse=false,
+							ctermfg="white", ctermbg=170})
+	hi(0, "StatusLineNC", {fg="#01579b", bg="white", reverse=false,
 
 							ctermfg=241, ctermbg="white"})
 
-	hi(0, "User1", {bg="#dd65dd", fg="#29315a", ctermfg=170, ctermbg=17})
-	hi(0, "User2", {bg="white",   fg="#29315a", ctermfg="white", ctermbg=17})
-	hi(0, "User3", {bg="#dd65dd", fg="#aa35aa", ctermfg=170, ctermbg=127})
-	hi(0, "User4", {bg="white",   fg="#aa35aa", ctermfg="white", ctermbg=127})
-	hi(0, "User5", {bg="#aa35aa", fg="#29315a", ctermfg=127, ctermbg=17})
+	hi(0, "User1", {bg="#29315a", fg="#dd65dd", ctermfg=170, ctermbg=17})
+	hi(0, "User2", {bg="#29315a",   fg="white", ctermfg="white", ctermbg=17})
+	hi(0, "User3", {bg="#aa35aa", fg="#dd65dd", ctermfg=170, ctermbg=127})
+	hi(0, "User4", {bg="#aa35aa", fg="white", ctermfg="white", ctermbg=127})
+	hi(0, "User5", {bg="#29315a", fg="#aa35aa", ctermfg=127, ctermbg=17})
 
 	hi(0, "WhichKey", {link="String"})
 	hi(0, "WhichKeySeparator", {link="Comment"})
@@ -407,7 +407,7 @@ vim.o.statusline = [[%!v:lua.Luna.makeStatusLine()]]
 --               [[%=%5*%4*%4P %3*%*%14.(%l,%c%V%)]]
 
 
-
+--[[
 require'nvim-treesitter.configs'.setup{
 	ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "javascript", "typescript" },
 	highlight = {
@@ -419,7 +419,7 @@ require'nvim-treesitter.configs'.setup{
 			end
 		end,
 	},
-}
+}--]]
 
 
 --============================================================================

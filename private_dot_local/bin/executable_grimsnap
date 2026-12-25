@@ -78,11 +78,6 @@ function select_by_target -a target
             select_output
         case area
             select_area
-            if [ -n "$picker" ]
-                if pgrep --quiet -p "$picker" hyprpicker
-                    kill $picker
-                end
-            end
         case window
             select_window
         case anything
@@ -120,6 +115,12 @@ end
 function doScreenshotSave -a target filename
     if doSnap $target (select_by_target $target) $filename
         report "Screenshot of $target" (basename $filename)
+        if [ -n "$picker" ]
+            sleep 0.1
+            if pgrep --quiet -p "$picker" hyprpicker
+                kill $picker
+            end
+        end
     else
         return 1
     end
@@ -135,6 +136,12 @@ function doScreenshotCopy -a target filename
             report_error "Clipboard error."
         else
             report "Screenshot of $target" "$target saved to clipboard."
+        end
+        if [ -n "$picker" ]
+            sleep 0.1
+            if pgrep --quiet -p "$picker" hyprpicker
+                kill $picker
+            end
         end
     end
 end

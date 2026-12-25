@@ -11,7 +11,7 @@ Singleton {
 	property string focusedWindowTitle: ""
 	property bool running: I3.socketPath != null
 
-	property list<var> ws_data: []
+	property list<var> ws_data: ([])
 	property var windows: []
 	property var focusedWindow: null
 	property string bindMode: "default"

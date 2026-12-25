@@ -16,7 +16,8 @@ if test $argv[1] = "mpd" -o $argv[1] = "mpc"
     set -f is_mute no
 else
     if test $argv[1] = "mute"
-        pactl set-sink-mute @DEFAULT_SINK@ $argv[2]
+        pactl set-sink-mute @DEFAULT_SINK@ $argv[2] toggle
+        set -f change 0
     else
         set -f change $argv[1]
         pactl set-sink-volume @DEFAULT_SINK@ $change'%'
@@ -27,7 +28,7 @@ else
 end
 
 if test $is_mute != "yes"
-    nohup pw-play $vol_sound &
+    pw-play $vol_sound &
 end
 
 if test $is_mute = "yes"

@@ -22,7 +22,11 @@ Singleton {
 		workspaceSwitcher.running = true
 	}
 	function workspacesFor(screen: string): list<var> {
-		return root.ws_data?.filter(x => x.output == screen) ?? []
+		let x = DesktopManager.ws_data?.filter(x => {
+			return x && x.output == screen
+		}) ?? []
+		x.sort((a, b) => a.idx - b.idx)
+		return x
 	}
 
 	function focusRight() {

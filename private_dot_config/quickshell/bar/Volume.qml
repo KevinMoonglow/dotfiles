@@ -15,7 +15,11 @@ ModuleTab {
 	readonly property int volPercent: Math.round(Pipewire.defaultAudioSink?.audio.volume * 100)
 	readonly property bool muted: Pipewire.defaultAudioSink?.audio.muted ?? false
 	readonly property bool headphones: Pipewire.defaultAudioSink?.description?.match(/Kraken/)
-	readonly property string volSound: "/usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"
+	readonly property string volSound: {
+		ProcManager.osName == "NixOS"
+			? "/run/current-system/sw/share/sounds/freedesktop/stereo/audio-volume-change.oga"
+			: "/usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"
+	}
 	HoverText {
 		hovered: hover.hovered && !menu.visible
 		message: Pipewire.defaultAudioSink?.description ?? "No Audio?"
